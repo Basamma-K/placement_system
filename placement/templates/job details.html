@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Job Details</title>
+
+</head>
+
+
+<body>
+
+
+<h1>{{job.company}}</h1>
+
+
+<h2>{{job.role}}</h2>
+
+
+<p>
+Location : {{job.location}}
+</p>
+
+
+<p>
+Package : {{job.package}}
+</p>
+
+
+<p>
+Eligibility : {{job.eligibility}}
+</p>
+
+
+
+<a href="{% url 'apply_job' job.id %}">
+Apply Now
+</a>
+
+
+
+</body>
+
+</html>

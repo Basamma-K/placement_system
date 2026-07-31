@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Jobs Portal</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+
+body{
+    min-height:100vh;
+    background:#111827;
+    color:white;
+}
+
+
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 50px;
+    background:rgba(255,255,255,0.05);
+}
+
+
+.logo{
+    font-size:28px;
+    font-weight:bold;
+    color:#facc15;
+}
+
+
+.nav-links a{
+    color:white;
+    text-decoration:none;
+    margin-left:25px;
+}
+
+
+.nav-links a:hover{
+    color:#facc15;
+}
+
+
+
+.header{
+    text-align:center;
+    padding:40px 20px;
+}
+
+
+.header h1{
+    font-size:45px;
+}
+
+
+.header p{
+    color:#d1d5db;
+}
+
+
+
+
+.search-box{
+    display:flex;
+    justify-content:center;
+    margin-bottom:40px;
+}
+
+
+.search-box input{
+    width:500px;
+    padding:15px 20px;
+    border:none;
+    border-radius:30px;
+    outline:none;
+}
+
+
+.search-box button{
+    margin-left:10px;
+    padding:15px 25px;
+    border:none;
+    border-radius:30px;
+    background:#facc15;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+
+
+
+.jobs-container{
+
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:30px;
+    padding:30px;
+
+}
+
+
+
+
+.job-card{
+
+    background:rgba(255,255,255,0.08);
+    padding:25px;
+    border-radius:20px;
+
+}
+
+
+
+.company{
+
+    font-size:26px;
+    color:#facc15;
+    margin-bottom:10px;
+
+}
+
+
+
+.role{
+
+    font-size:20px;
+    margin-bottom:15px;
+
+}
+
+
+
+.info{
+
+    color:#d1d5db;
+    margin:8px 0;
+
+}
+
+
+
+
+.btn{
+
+    text-decoration:none;
+    padding:10px 18px;
+    border-radius:25px;
+    color:white;
+    display:inline-block;
+    margin-top:20px;
+
+}
+
+
+
+.apply-btn{
+
+    background:#22c55e;
+
+}
+
+
+.apply-btn:hover{
+
+    background:#16a34a;
+
+}
+
+
+
+.footer{
+
+    text-align:center;
+    padding:20px;
+    color:#9ca3af;
+
+}
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+
+<nav class="navbar">
+
+<div class="logo">
+🎓 RYMEC Placement Portal
+</div>
+
+
+<div class="nav-links">
+
+<a href="/">Home</a>
+
+<a href="/dashboard/">Dashboard</a>
+
+<a href="/login/">Login</a>
+
+</div>
+
+</nav>
+
+
+
+
+
+<div class="header">
+
+<h1>
+💼 Available Jobs
+</h1>
+
+
+<p>
+Explore the latest placement opportunities
+</p>
+
+
+</div>
+
+
+
+
+
+
+<div class="search-box">
+
+<form action="{% url 'jobs' %}" method="GET">
+
+
+<input 
+type="text"
+name="search"
+placeholder="Search companies, jobs, skills..."
+>
+
+
+<button type="submit">
+Search
+</button>
+
+
+</form>
+
+</div>
+
+
+
+
+
+
+
+<div class="jobs-container">
+
+
+{% for job in jobs %}
+
+
+<div class="job-card">
+
+
+<div class="company">
+
+{{job.company}}
+
+</div>
+
+
+
+<div class="role">
+
+{{job.role}}
+
+</div>
+
+
+
+<div class="info">
+
+📍 {{job.location}}
+
+</div>
+
+
+
+<div class="info">
+
+💰 Package: {{job.package}}
+
+</div>
+
+
+
+<div class="info">
+
+🎓 Eligibility: {{job.eligibility}}
+
+</div>
+
+
+
+
+<a href="{% url 'apply_job' job.id %}" class="btn apply-btn">
+
+Apply Now
+
+</a>
+
+
+</div>
+
+
+
+{% empty %}
+
+
+<h2>No Jobs Found</h2>
+
+
+{% endfor %}
+
+
+</div>
+
+
+
+
+
+
+<div class="footer">
+
+<p>
+© 2026 RYMEC Placement Portal | All Rights Reserved
+</p>
+
+</div>
+
+
+
+
+</body>
+
+</html>

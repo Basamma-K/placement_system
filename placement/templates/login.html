@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>RYMEC Placement Portal - Login</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#0f0f0f;
+    overflow:hidden;
+
+}
+
+
+body::before{
+
+    content:"";
+    position:absolute;
+
+    width:500px;
+    height:500px;
+
+    background:radial-gradient(#d4af37,transparent);
+
+    top:-150px;
+    right:-100px;
+
+    animation:move1 8s infinite alternate;
+
+}
+
+
+
+body::after{
+
+    content:"";
+    position:absolute;
+
+    width:400px;
+    height:400px;
+
+    background:radial-gradient(#8b7355,transparent);
+
+    bottom:-100px;
+    left:-100px;
+
+    animation:move2 8s infinite alternate;
+
+}
+
+
+
+@keyframes move1{
+
+from{
+    transform:translateY(0);
+}
+
+to{
+    transform:translateY(50px);
+}
+
+}
+
+
+
+@keyframes move2{
+
+from{
+    transform:translateY(0);
+}
+
+to{
+    transform:translateY(-50px);
+}
+
+}
+
+
+
+.login-box{
+
+    position:relative;
+    z-index:2;
+
+    width:420px;
+
+    padding:45px;
+
+    background:rgba(255,255,255,0.08);
+
+    backdrop-filter:blur(20px);
+
+    border:1px solid rgba(255,255,255,0.2);
+
+    border-radius:25px;
+
+    box-shadow:0 0 40px black;
+
+}
+
+
+
+.logo{
+
+    text-align:center;
+
+    color:white;
+
+    font-size:20px;
+
+    margin-bottom:20px;
+
+}
+
+
+
+h2{
+
+    text-align:center;
+
+    color:#d4af37;
+
+    margin-bottom:30px;
+
+    font-size:34px;
+
+}
+
+
+
+.input-box{
+
+    margin-bottom:20px;
+
+}
+
+
+
+.input-box input{
+
+    width:100%;
+
+    padding:15px;
+
+    border:none;
+
+    outline:none;
+
+    border-radius:12px;
+
+    background:rgba(255,255,255,0.15);
+
+    color:white;
+
+    font-size:16px;
+
+}
+
+
+
+.input-box input::placeholder{
+
+    color:#ddd;
+
+}
+
+
+
+.login-btn{
+
+    width:100%;
+
+    padding:15px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:#d4af37;
+
+    color:black;
+
+    font-size:18px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:0.3s;
+
+}
+
+
+
+.login-btn:hover{
+
+    transform:translateY(-5px);
+
+    box-shadow:0 0 25px #d4af37;
+
+}
+
+
+
+.back-btn{
+
+    display:block;
+
+    width:100%;
+
+    margin-top:15px;
+
+    padding:13px;
+
+    text-align:center;
+
+    border-radius:12px;
+
+    background:#374151;
+
+    color:white;
+
+    text-decoration:none;
+
+    font-weight:bold;
+
+    transition:0.3s;
+
+}
+
+
+
+.back-btn:hover{
+
+    background:#4b5563;
+
+    transform:translateY(-3px);
+
+}
+
+
+
+.register{
+
+    margin-top:20px;
+
+    text-align:center;
+
+}
+
+
+
+.register a{
+
+    color:#d4af37;
+
+    text-decoration:none;
+
+    font-weight:bold;
+
+}
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="login-box">
+
+
+<div class="logo">
+🎓 RYMEC Placement Portal
+</div>
+
+
+<h2>Login</h2>
+
+
+
+<form method="POST" action="{% url 'login' %}">
+
+{% csrf_token %}
+
+
+
+<div class="input-box">
+
+<input 
+type="text"
+name="usn"
+placeholder="Enter USN"
+required>
+
+</div>
+
+
+
+
+<div class="input-box">
+
+<input 
+type="password"
+name="password"
+placeholder="Enter Password"
+required>
+
+</div>
+
+
+
+
+<button type="submit" class="login-btn">
+
+Login
+
+</button>
+
+
+
+<a href="/" class="back-btn">
+
+← Back to Home
+
+</a>
+
+
+
+
+<div class="register">
+
+<a href="{% url 'register' %}">
+Create Account
+</a>
+
+</div>
+
+
+
+</form>
+
+
+
+</div>
+
+
+</body>
+</html>
